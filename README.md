@@ -1,0 +1,24 @@
+﻿# University Technology Festival · CSC336 P04
+
+Run npm ci and npm run build with Node 22.13+ or 24. Set MONGODB_URI and three distinct random secrets ADMIN_PASSWORD, STUDIO_PASSWORD, LABS_PASSWORD in the environment or local .env. Run npm start. The server serves the React build and Express API on PORT (default 3000). MongoDB must allow access to the tech_festival_p04 database and its users collection.
+
+For local development with a downloaded MongoDB binary, use node local.js after building. Data persists in private-db. For an isolated temporary preview without MongoDB use node preview.js on port 3100. Preview changes disappear on restart.
+
+## First start
+
+An empty database initializes P04 with eight published events, two organizers and an administrator. Clock is January 5, 2027 at noon PKT. Festival dates are January 15–17. The first publication locks dates permanently. For an empty program use FRESH=1 on a separate empty database before first launch. Sign in as administrator, save the title and date, then use Advance Clock to initialize the clock. Subsequent changes must advance it.
+
+| Role | Email | Environment key |
+| --- | --- | --- |
+| Admin | admin@p04.example | ADMIN_PASSWORD |
+| Organizer | studio@p04.example | STUDIO_PASSWORD |
+| Organizer | labs@p04.example | LABS_PASSWORD |
+
+Passwords are hashed at initialization. Changing environment variables later does not reset existing accounts. Keep secrets outside source control.
+
+## Verification and deployment
+
+Run node test.js for API and policy tests. Run node browser.js with Edge installed after building. Both tests use isolated data. The MongoDB implementation stores a single versioned profile and replaces it conditionally to prevent concurrent policy violations. Intended for exam scale.
+
+Connect the private main branch to Render using render.yaml and supply the four environment values privately. Allow the hosting service to reach MongoDB. Verify the HTTPS URL in a fresh browser, test both organizers and admin, verify event states and refresh direct routes. Submit the HTTPS address, private repository link, deployed commit ID and three test logins privately.
+
