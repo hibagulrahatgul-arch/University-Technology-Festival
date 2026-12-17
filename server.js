@@ -37,6 +37,7 @@ const safe=({hash,...rest})=>rest
 app.use(express.json({limit:'32kb'}))
 app.use('/api',async(req,res)=>{
  res.set('Cache-Control','no-store')
+ if(!db)await connect(process.env.MONGODB_URI)
  const d=await db.findOne({_id:'P04'})
  const token=req.get('Authorization')?.slice(7)
  const session=d.sessions.find(s=>s.token===token&&s.until>Date.now())
@@ -94,14 +95,26 @@ app.use('/api',async(req,res)=>{
 app.use(express.static('public'))
 app.get('/{*path}',(req,res)=>res.sendFile(__dirname+'/public/index.html'))
 app.use((err,req,res,next)=>res.status(err.status||500).json({error:err.status?err.message:'Storage error. Try again.'}))
-let db
-async function start(uri,port){
+let db, pending
+function connect(uri){
+ if(!pending)pending=openDatabase(uri).catch(error=>{pending=null;throw error})
+ return pending
+}
+async function openDatabase(uri){
  const client=await MongoClient.connect(uri)
- db=client.db('tech_festival_p04').collection('users')
- if(!await db.findOne({_id:'P04'}))await db.insertOne(seed())
+ const collection=client.db('tech_festival_p04').collection('users')
+ if(!await collection.findOne({_id:'P04'},{projection:{_id:1}}))
+  await collection.updateOne({_id:'P04'},{$setOnInsert:seed()},{upsert:true})
+ db=collection
+}
+async function start(uri,port){
+ await connect(uri)
  return app.listen(port)
 }
-if(require.main===module)start(process.env.MONGODB_URI,process.env.PORT||3000)
-module.exports={start,seed,listenWithStore(store,port=0){db=store;return app.listen(port,'127.0.0.1')}}
+if(require.main===module&&!process.env.VERCEL)start(process.env.MONGODB_URI,process.env.PORT||3000)
+module.exports=app
+module.exports.start=start
+module.exports.seed=seed
+module.exports.listenWithStore=function(store,port=0){db=store;return app.listen(port,'127.0.0.1')}
 
 
