@@ -6,7 +6,7 @@
   "scripts": {
     "test": "node --test test.js roles.test.js",
     "start": "node server.js",
-    "build": "esbuild client.jsx --bundle --minify --outfile=public/app.js"
+    "build": "esbuild client.jsx --bundle --minify --outfile=public/festival.js"
   },
   "keywords": [],
   "author": "",
@@ -24,3 +24,4 @@
     "react-dom": "^19.3.1"
   }
 }
+
