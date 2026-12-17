@@ -28,7 +28,9 @@ function Cards({list,manage}){
 const compare=(a,b)=>a===b?0:a<b?-1:1
 const byClose=(a,b)=>compare(a.closing,b.closing)||compare(b.code,a.code)
 function Catalog({list}){
- const [q,Q]=useState(''),[f,F]=useState('All formats'),[s,S]=useState('All states'),[o,O]=useState('Default'),[p,P]=useState(1)
+ const saved=history.state?.catalog||{}
+ const [q,Q]=useState(saved.q||''),[f,F]=useState(saved.f||'All formats'),[s,S]=useState(saved.s||'All states'),[o,O]=useState(saved.o||'Default'),[p,P]=useState(saved.p||1)
+ useEffect(()=>{history.replaceState({...history.state,catalog:{q,f,s,o,p}},'')},[q,f,s,o,p])
  function update(fn){return v=>{fn(v);P(1)}}
  const result=list.filter(e=>matches(e.title,q)&&(f==='All formats'||e.format===f)&&(s==='All states'||e.state===s))
  const key=o.startsWith('Fee')?'fee':'closing'
@@ -109,7 +111,11 @@ function App(){
  return <><nav><strong>◈ UTF / P04</strong>{['Home','Events',...menu].map(link)}{u&&<button onClick={()=>act('logout',{},'/')}>Sign Out</button>}</nav>
  <main><header><strong>{page}</strong> Festival Clock · {time(clock)}</header>
  {error&&<aside role="alert">{error} <button onClick={()=>E('')}>Dismiss</button></aside>}
- {page!=='Home'&&<h1>{page}</h1>}{content()}</main></>
+ {page!=='Home'&&<><button type="button" className="back" onClick={()=>{
+  if(edit){Edit(null);E('');return}
+  if(history.length>1&&document.referrer.startsWith(location.origin+'/')) history.back()
+  else location.assign(page==='Event Details'?'/events':'/')
+ }}>← Back</button><h1>{page}</h1></>}{content()}</main></>
 }
 createRoot(document.querySelector('#root')).render(<App/>)
 
