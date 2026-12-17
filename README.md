@@ -1,8 +1,8 @@
-﻿# University Technology Festival · CSC336 P04
+# University Technology Festival · CSC336 P04
 
 Run npm ci and npm run build with Node 22.13+ or 24. Set MONGODB_URI and three distinct random secrets ADMIN_PASSWORD, STUDIO_PASSWORD, LABS_PASSWORD in the environment or local .env. Run npm start. The server serves the React build and Express API on PORT (default 3000). MongoDB must allow access to the tech_festival_p04 database and its users collection.
 
-For local development with a downloaded MongoDB binary, use node local.js after building. Data persists in private-db. For an isolated temporary preview without MongoDB use node preview.js on port 3100. Preview changes disappear on restart.
+For local development with a downloaded MongoDB binary, use npm run local after building. Data persists in private-db. For an isolated temporary preview without MongoDB use npm run preview on port 3100. Preview changes disappear on restart.
 
 ## First start
 
@@ -18,7 +18,15 @@ Passwords are hashed at initialization. Changing environment variables later doe
 
 ## Verification and deployment
 
-Run node test.js for API and policy tests. Run node browser.js with Edge installed after building. Both tests use isolated data. The MongoDB implementation stores a single versioned profile and replaces it conditionally to prevent concurrent policy violations. Intended for exam scale.
+Run npm test for API and policy tests. Run npm run browser with Edge installed after building. Both tests use isolated data. The MongoDB implementation stores a single versioned profile and replaces it conditionally to prevent concurrent policy violations. Intended for exam scale.
 
 Connect the private main branch to Render using render.yaml and supply the four environment values privately. Allow the hosting service to reach MongoDB. Verify the HTTPS URL in a fresh browser, test both organizers and admin, verify event states and refresh direct routes. Submit the HTTPS address, private repository link, deployed commit ID and three test logins privately.
 
+
+## Source folders
+
+- frontend/client.jsx contains React views and Axios calls. Edit frontend/index.html and frontend/style.css here.
+- frontend/build.js creates the public files served by Vercel. Run npm run build after frontend edits and commit the generated files with the source.
+- backend/server.js contains the API, accounts and MongoDB connection. backend/policy.js enforces event rules.
+- server.js at the root connects the hosting platform to Express. Run all npm commands from the repository root.
+- npm run browser checks the UI locally. npm run verify -- https://university-technology-festival.vercel.app checks the live site with the dedicated accounts.

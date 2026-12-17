@@ -2,11 +2,15 @@
   "name": "web-technologies",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "node --test test.js roles.test.js",
+    "test": "node --test backend/test.js backend/roles.test.js",
     "start": "node server.js",
-    "build": "esbuild client.jsx --bundle --minify --outfile=public/festival.js"
+    "build": "node frontend/build.js",
+    "browser": "node frontend/browser.js",
+    "verify": "node frontend/verify.js",
+    "preview": "node backend/preview.js",
+    "local": "node backend/local.js"
   },
   "keywords": [],
   "author": "",
@@ -24,4 +28,3 @@
     "react-dom": "^19.3.1"
   }
 }
-

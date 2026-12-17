@@ -1,5 +1,5 @@
-﻿const {chromium}=require('playwright-core')
-const {listenWithStore,seed}=require('./server')
+const {chromium}=require('playwright-core')
+const {listenWithStore,seed}=require('../backend/server')
 const assert=require('node:assert/strict')
 async function run(){
  let d=seed()

@@ -1,7 +1,7 @@
-﻿require('dotenv').config({quiet:true})
+require('dotenv').config({quiet:true})
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const {state}=require('./policy')
+const {state}=require('../backend/policy')
 async function verify(){
  const url=new URL(process.argv[2])
  const local=['127.0.0.1','localhost'].includes(url.hostname)
