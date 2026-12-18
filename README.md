@@ -17,13 +17,16 @@ For local development with a downloaded MongoDB binary, use npm run local after 
 
 An empty database initializes P04 with eight published events, two organizers and an administrator. Clock is January 5, 2027 at noon PKT. Festival dates are January 15–17. The first publication locks dates permanently. For an empty program use FRESH=1 on a separate empty database before first launch. Sign in as administrator, save the title and date, then use Advance Clock to initialize the clock. Subsequent changes must advance it.
 
-| Role | Email | Environment key |
-| --- | --- | --- |
-| Admin | admin@p04.example | ADMIN_PASSWORD |
-| Organizer | studio@p04.example | STUDIO_PASSWORD |
-| Organizer | labs@p04.example | LABS_PASSWORD |
+## Task 2 test access
 
-Passwords are hashed at initialization. Changing environment variables later does not reset existing accounts. Keep secrets outside source control.
+[Open the sign-in page](https://university-technology-festival.vercel.app/login) and use the email as the username. These accounts are for private grading only.
+
+| Role | Username (email) | Password |
+| --- | --- | --- |
+| Administrator | admin@p04.example | `adm12345` |
+| Organizer 1 | studio@p04.example | `org1231` |
+| Organizer 2 | labs@p04.example | `org1232` |
+| Participant | participant@p04.example | `5a41874e9c8b14ff147d` |
 
 ## Verification and deployment
 
