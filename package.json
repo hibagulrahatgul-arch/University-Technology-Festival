@@ -4,13 +4,15 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "node --test backend/test.js backend/roles.test.js",
+    "test": "node --test backend/test.js backend/roles.test.js backend/registration.test.js",
     "start": "node server.js",
     "build": "node frontend/build.js",
     "browser": "node frontend/browser.js",
     "verify": "node frontend/verify.js",
     "preview": "node backend/preview.js",
-    "local": "node backend/local.js"
+    "local": "node backend/local.js",
+    "flows": "node frontend/flows.js",
+    "participant": "node backend/participant.js"
   },
   "keywords": [],
   "author": "",
@@ -21,10 +23,13 @@
     "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.10.1",
     "mongodb-memory-server-core": "^12.0.0",
+    "mongoose": "^9.13.6",
     "playwright-core": "^1.66.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   }
 }

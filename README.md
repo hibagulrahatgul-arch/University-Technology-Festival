@@ -1,5 +1,14 @@
 # University Technology Festival · CSC336 P04
 
+## Two VS Code terminals
+
+Open the project root in VS Code. After installing dependencies with npm ci and setting up .env, run these commands in separate terminals starting at the project root.
+
+1. Run `node backend/connection.js` and wait for MongoDB connected. The API returns JSON at http://localhost:5000/api/data.
+2. In a new terminal run `node frontend/server.js`. Open http://localhost:5173 for the website. It builds React on startup and forwards /api requests to port 5000.
+
+Keep both terminals open. Restart the frontend after editing React or CSS. Use Ctrl+C in each terminal to stop. The combined npm start command is optional.
+
 Run npm ci and npm run build with Node 22.13+ or 24. Set MONGODB_URI and three distinct random secrets ADMIN_PASSWORD, STUDIO_PASSWORD, LABS_PASSWORD in the environment or local .env. Run npm start. The server serves the React build and Express API on PORT (default 3000). MongoDB must allow access to the tech_festival_p04 database and its users collection.
 
 For local development with a downloaded MongoDB binary, use npm run local after building. Data persists in private-db. For an isolated temporary preview without MongoDB use npm run preview on port 3100. Preview changes disappear on restart.
@@ -30,3 +39,5 @@ Connect the private main branch to Render using render.yaml and supply the four 
 - backend/server.js contains the API, accounts and MongoDB connection. backend/policy.js enforces event rules.
 - server.js at the root connects the hosting platform to Express. Run all npm commands from the repository root.
 - npm run browser checks the UI locally. npm run verify -- https://university-technology-festival.vercel.app checks the live site with the dedicated accounts.
+
+See [TASK2.md](TASK2.md) for the transaction model, API, tests and demonstration guide.

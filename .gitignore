@@ -3,3 +3,8 @@ node_modules/
 public/app.js
 private*
 *.log
+dist/
+build/
+logs/
+coverage/
+*.zip
