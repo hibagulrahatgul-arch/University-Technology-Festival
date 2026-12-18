@@ -26,7 +26,7 @@ An empty database initializes P04 with eight published events, two organizers an
 | Administrator | admin@p04.example | `adm12345` |
 | Organizer 1 | studio@p04.example | `org1231` |
 | Organizer 2 | labs@p04.example | `org1232` |
-| Participant | participant@p04.example | `5a41874e9c8b14ff147d` |
+| Participant | participantp@gmail.com | `P12345` |
 
 ## Verification and deployment
 
